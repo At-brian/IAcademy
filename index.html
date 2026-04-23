@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IAcademy — Saison 1 · Train GESCOM PDV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bordeaux: #511227;
+    --bordeaux-soft: #6b1e35;
+    --rouge: #FF2822;
+    --or: #D4A853;
+    --or-soft: #e8c987;
+    --beige: #F2EBE2;
+    --beige-deep: #ebe1d2;
+    --taupe: #C8B39F;
+    --taupe-dark: #8a7660;
+    --noir: #1a0e12;
+    --gris: #6b5d52;
+    --blanc: #fdfaf6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', 'Aptos', -apple-system, sans-serif;
+    background: var(--blanc);
+    color: var(--noir);
+    line-height: 1.55;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .display, h1, h2, h3, h4 {
+    font-family: 'Fraunces', 'Skeena', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    background: var(--bordeaux);
+    color: var(--beige);
+    padding: 80px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(212,168,83,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,40,34,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 2; }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--or);
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 7vw, 92px);
+    font-weight: 800;
+    line-height: 0.95;
+    margin-bottom: 24px;
+    letter-spacing: -0.03em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--or);
+    font-weight: 400;
+  }
+
+  .hero-tagline {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 400;
+    font-style: italic;
+    max-width: 720px;
+    color: var(--beige);
+    opacity: 0.92;
+    margin-bottom: 48px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(242,235,226,0.18);
+  }
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .meta-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--or);
+    opacity: 0.8;
+  }
+  .meta-value {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--beige);
+  }
+
+  /* ============ NAVIGATION ============ */
+  nav.toc {
+    background: var(--beige);
+    border-bottom: 1px solid var(--taupe);
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .toc-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    list-style: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .toc-list a {
+    color: var(--bordeaux);
+    text-decoration: none;
+    transition: color 0.2s;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+  .toc-list a:hover {
+    color: var(--rouge);
+    border-bottom-color: var(--rouge);
+  }
+
+  /* ============ SECTIONS ============ */
+  section {
+    padding: 90px 0;
+  }
+  section.alt {
+    background: var(--beige);
+  }
+
+  .section-header {
+    margin-bottom: 56px;
+    max-width: 800px;
+  }
+  .section-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--rouge);
+    margin-bottom: 16px;
+    display: block;
+  }
+  .section-title {
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 700;
+    color: var(--bordeaux);
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--rouge);
+    font-weight: 400;
+  }
+  .section-lead {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    color: var(--gris);
+    line-height: 1.5;
+    max-width: 680px;
+  }
+
+  /* ============ PRINCIPLES ============ */
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+  .principle {
+    border-top: 3px solid var(--bordeaux);
+    padding-top: 24px;
+  }
+  .principle-num {
+    font-family: 'Fraunces', serif;
+    font-size: 56px;
+    font-weight: 800;
+    font-style: italic;
+    color: var(--or);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .principle h3 {
+    font-size: 24px;
+    color: var(--bordeaux);
+    margin-bottom: 12px;
+  }
+  .principle p {
+    color: var(--gris);
+    font-size: 15px;
+  }
+
+  /* ============ SAISON ============ */
+  .volet-header {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 32px;
+    margin-top: 64px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--bordeaux);
+  }
+  .volet-header:first-of-type { margin-top: 0; }
+  .volet-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rouge);
+    background: var(--beige-deep);
+    padding: 6px 12px;
+    border-radius: 2px;
+  }
+  .volet-title {
+    font-size: 28px;
+    color: var(--bordeaux);
+    font-weight: 600;
+  }
+
+  .sessions-grid {
+    display: grid;
+    gap: 24px;
+  }
+
+  .session-card {
+    background: var(--blanc);
+    border: 1px solid var(--taupe);
+    border-left: 5px solid var(--bordeaux);
+    transition: all 0.25s;
+  }
+  .session-card:hover {
+    border-left-color: var(--rouge);
+    box-shadow: 0 8px 32px rgba(81,18,39,0.08);
+  }
+
+  .session-summary {
+    padding: 28px 32px;
+    cursor: pointer;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 24px;
+    align-items: center;
+  }
+  .session-summary::-webkit-details-marker { display: none; }
+
+  .session-num {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 800;
+    font-style: italic;
+    color: var(--or);
+    line-height: 1;
+  }
+
+  .session-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .session-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--taupe-dark);
+  }
+  .session-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--bordeaux);
+    line-height: 1.25;
+  }
+  .session-pitch {
+    font-size: 14px;
+    color: var(--gris);
+    margin-top: 4px;
+  }
+
+  .session-toggle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--rouge);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  details[open] .session-toggle::after { content: ' ↑'; }
+  details:not([open]) .session-toggle::after { content: ' ↓'; }
+
+  .session-detail {
+    padding: 8px 32px 40px 136px;
+    border-top: 1px dashed var(--taupe);
+    margin-top: 8px;
+  }
+
+  .session-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--beige-deep);
+    margin-bottom: 32px;
+  }
+  .meta-cell .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--taupe-dark);
+    margin-bottom: 6px;
+  }
+  .meta-cell .value {
+    font-size: 14px;
+    color: var(--bordeaux);
+    font-weight: 500;
+  }
+
+  .detail-block {
+    margin-bottom: 36px;
+  }
+  .detail-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rouge);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .detail-label::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--rouge);
+    border-radius: 50%;
+  }
+
+  /* slide list */
+  .slides-list {
+    display: grid;
+    gap: 14px;
+    counter-reset: slide;
+  }
+  .slide {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 20px;
+    padding: 16px 20px;
+    background: var(--beige);
+    border-left: 3px solid var(--or);
+  }
+  .slide-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--bordeaux);
+    letter-spacing: 0.05em;
+  }
+  .slide-content h5 {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--bordeaux);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .slide-content p {
+    font-size: 14px;
+    color: var(--noir);
+    margin-bottom: 4px;
+  }
+  .slide-content ul {
+    list-style: none;
+    margin-top: 4px;
+  }
+  .slide-content ul li {
+    font-size: 13.5px;
+    color: var(--gris);
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 3px;
+  }
+  .slide-content ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--or);
+  }
+
+  /* prompts */
+  .prompt-box {
+    background: var(--noir);
+    color: var(--beige);
+    padding: 20px 24px;
+    border-left: 3px solid var(--or);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    margin-bottom: 12px;
+  }
+  .prompt-box .var {
+    color: var(--or);
+    font-style: italic;
+  }
+
+  /* takeaway */
+  .takeaway {
+    background: linear-gradient(135deg, var(--bordeaux) 0%, var(--bordeaux-soft) 100%);
+    color: var(--beige);
+    padding: 24px 28px;
+    margin-top: 8px;
+  }
+  .takeaway .label {
+    color: var(--or);
+  }
+  .takeaway p {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* ============ FORMAT TABLE ============ */
+  .format-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--blanc);
+    border: 1px solid var(--taupe);
+  }
+  .format-table th {
+    background: var(--bordeaux);
+    color: var(--beige);
+    text-align: left;
+    padding: 16px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .format-table td {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--beige-deep);
+    font-size: 14.5px;
+    vertical-align: top;
+  }
+  .format-table td:first-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--rouge);
+    width: 110px;
+    white-space: nowrap;
+  }
+  .format-table td:nth-child(2) {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    color: var(--bordeaux);
+    width: 160px;
+  }
+  .format-table tr:last-child td { border-bottom: none; }
+
+  /* ============ INFRA ============ */
+  .infra-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .infra-item {
+    background: var(--blanc);
+    padding: 28px;
+    border: 1px solid var(--taupe);
+    border-top: 3px solid var(--or);
+  }
+  .infra-item h4 {
+    font-size: 19px;
+    color: var(--bordeaux);
+    margin-bottom: 10px;
+  }
+  .infra-item p {
+    font-size: 14px;
+    color: var(--gris);
+  }
+
+  /* ============ ROADMAP ============ */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    counter-reset: step;
+  }
+  .step {
+    position: relative;
+    padding-top: 40px;
+  }
+  .step::before {
+    counter-increment: step;
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 800;
+    font-style: italic;
+    color: var(--or);
+    line-height: 1;
+  }
+  .step h4 {
+    font-size: 18px;
+    color: var(--bordeaux);
+    margin-bottom: 8px;
+    border-top: 2px solid var(--bordeaux);
+    padding-top: 12px;
+  }
+  .step .when {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rouge);
+    margin-bottom: 4px;
+    display: block;
+  }
+  .step p {
+    font-size: 13.5px;
+    color: var(--gris);
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--noir);
+    color: var(--beige);
+    padding: 60px 0;
+    text-align: center;
+  }
+  footer .signature {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--or);
+    margin-bottom: 8px;
+  }
+  footer p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .principles, .infra-grid, .roadmap { grid-template-columns: 1fr; }
+    .session-summary { grid-template-columns: 60px 1fr; }
+    .session-toggle { grid-column: 2; }
+    .session-detail { padding-left: 32px; }
+    .session-meta-grid { grid-template-columns: 1fr 1fr; }
+    .hero-meta { gap: 24px; }
+    .toc-list { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- HERO                                                         -->
+<!-- ============================================================ -->
+<header class="hero">
+  <div class="container hero-inner">
+    <div class="eyebrow">Train GESCOM PDV — Programme interne</div>
+    <h1>I<em>Academy</em>.</h1>
+    <p class="hero-tagline">
+      30 minutes pour comprendre. 30 minutes pour pratiquer. 30 minutes pour transformer la façon dont nous travaillons avec l'IA.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Format</span>
+        <span class="meta-value">10 sessions × 30 min</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Cadence</span>
+        <span class="meta-value">1 session / 2 semaines</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Durée saison</span>
+        <span class="meta-value">~ 4 mois</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Public</span>
+        <span class="meta-value">Train GESCOM PDV</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- NAVIGATION                                                   -->
+<!-- ============================================================ -->
+<nav class="toc">
+  <div class="container">
+    <ul class="toc-list">
+      <li><a href="#principes">Principes</a></li>
+      <li><a href="#saison">Saison 1</a></li>
+      <li><a href="#format">Format</a></li>
+      <li><a href="#infra">Infrastructure</a></li>
+      <li><a href="#cadence">Cadence</a></li>
+      <li><a href="#lancement">Lancement</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============================================================ -->
+<!-- PRINCIPES                                                    -->
+<!-- ============================================================ -->
+<section id="principes">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">— 01 / Principes</span>
+      <h2 class="section-title">Trois règles <em>non négociables</em></h2>
+      <p class="section-lead">
+        Avant de parler catalogue, trois règles conditionnent tout le reste. Si l'une saute, l'IAcademy perd son sens.
+      </p>
+    </div>
+
+    <div class="principles">
+      <div class="principle">
+        <div class="principle-num">01</div>
+        <h3>Court, vraiment court</h3>
+        <p>30 minutes : 5 min d'intro, 15-18 min de contenu et démo live, 7-10 min de Q&R ou de pratique. Pas de slide-deck de 40 pages déguisé en formation rapide.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-num">02</div>
+        <h3>Un cas concret, jamais de théorie pure</h3>
+        <p>Chaque session doit produire un déclic « j'essaie ça demain matin ». Pas de session sans démo en direct sur un cas qui ressemble au vrai travail.</p>
+      </div>
+      <div class="principle">
+        <div class="principle-num">03</div>
+        <h3>Le terrain juridique d'abord</h3>
+        <p>Avant la session 1, validation STIME : outils autorisés, données qui peuvent être saisies dans un LLM. Sans ce cadre, on forme à des pratiques interdites.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SAISON 1 — DÉTAIL                                            -->
+<!-- ============================================================ -->
+<section id="saison" class="alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">— 02 / Saison 1</span>
+      <h2 class="section-title">10 sessions, <em>3 volets</em></h2>
+      <p class="section-lead">
+        Une progression pensée pour amener tout le monde au même socle, puis spécialiser par métier. Cliquez sur une session pour déplier le contenu détaillé.
+      </p>
+    </div>
+
+    <!-- ============ VOLET 1 ============ -->
+    <div class="volet-header">
+      <span class="volet-tag">Volet 1</span>
+      <span class="volet-title">Acculturation</span>
+    </div>
+
+    <div class="sessions-grid">
+
+      <!-- ===== SESSION 1 ===== -->
+      <details class="session-card">
+        <summary class="session-summary">
+          <div class="session-num">01</div>
+          <div class="session-meta">
+            <span class="session-eyebrow">Acculturation · 30 min · Tous publics</span>
+            <h3 class="session-title">C'est quoi un LLM ?</h3>
+            <p class="session-pitch">Démystification : tokens, probabilités, contexte, pourquoi ça hallucine — sans une seule équation.</p>
+          </div>
+          <div class="session-toggle">Détail</div>
+        </summary>
+
+        <div class="session-detail">
+          <div class="session-meta-grid">
+            <div class="meta-cell"><div class="label">Format</div><div class="value">Exposé + démo live</div></div>
+            <div class="meta-cell"><div class="label">Public</div><div class="value">Tout l'ART</div></div>
+            <div class="meta-cell"><div class="label">Pré-requis</div><div class="value">Aucun</div></div>
+            <div class="meta-cell"><div class="label">Animateur</div><div class="value">Atman / co-animateur</div></div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Objectifs pédagogiques</div>
+            <ul class="slide-content">
+              <li style="padding-left:16px;position:relative;font-size:14px;color:var(--gris);"><span style="position:absolute;left:0;color:var(--or);">—</span> Comprendre intuitivement comment un LLM produit une réponse</li>
+              <li style="padding-left:16px;position:relative;font-size:14px;color:var(--gris);margin-top:4px;"><span style="position:absolute;left:0;color:var(--or);">—</span> Savoir pourquoi une IA peut « inventer » avec aplomb</li>
+              <li style="padding-left:16px;position:relative;font-size:14px;color:var(--gris);margin-top:4px;"><span style="position:absolute;left:0;color:var(--or);">—</span> Distinguer ce qui relève de la magie et ce qui relève des stats</li>
+            </ul>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Slide par slide</div>
+            <div class="slides-list">
+              <div class="slide">
+                <div class="slide-num">SLIDE 1</div>
+                <div class="slide-content">
+                  <h5>« Vous parlez à un LLM tous les jours »</h5>
+                  <p>Hook d'ouverture. Sans intro, on demande à ChatGPT en live d'écrire un tweet sur Mercalys. La salle voit. On enchaîne.</p>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="slide-num">SLIDE 2</div>
+                <div class="slide-content">
+                  <h5>Pourquoi maintenant tout le monde en parle</h5>
+                  <p>3 dates clés : 2017 (Transformer), 2022 (ChatGPT grand public), 2024-2026 (intégration entreprise).</p>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="slide-num">SLIDE 3</div>
+                <div class="slide-content">
+                  <h5>Ce qu'est vraiment un LLM</h5>
+                  <p>Une machine à prédire le mot suivant. Schéma : « Le chat mange une ___ » → souris (62%), boîte (12%)…</p>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="slide-num">SLIDE 4</div>
+                <div class="slide-content">
+                  <h5>Le token, brique élémentaire</h5>
+                  <p>« Mercalys » = 3 tokens. « Carrefour » = 1 token. Pourquoi c'est important ? Coût et longueur de contexte.</p>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="slide-num">SLIDE 5</div>
+                <div class="slide-content">
+                  <h5>Démo live — comment je le piège</h5>
+                  <p>Question piège : « Cite-moi 3 publications scientifiques sur les caisses libre-service Mercalys. » L'IA invente. On commente.</p>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="slide-num">SLIDE 6</div>
+                <div class="slide-content">
+                  <h5>Pourquoi c'est puissant quand même</h5>
+                  <p>3 cas Mousquetaires : résumer un CR de 2h, traduire un texte FR↔PL, transformer 50 verbatims clients en 5 thèmes.</p>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="slide-num">SLIDE 7</div>
+                <div class="slide-content">
+                  <h5>Take-away &amp; prompt à essayer cette semaine</h5>
+                  <p>Une diapo de synthèse + un prompt prêt à copier-coller dans Claude.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Prompt à essayer</div>
+            <div class="prompt-box">Tu es un collègue expérimenté. Explique-moi en 5 lignes maximum, sans jargon, ce qu'est <span class="var">[concept que je veux comprendre]</span>. Termine par une analogie tirée de la grande distribution.</div>
+          </div>
+
+          <div class="takeaway">
+            <div class="detail-label label">Take-away</div>
+            <p>Un LLM ne « sait » rien. Il prédit le mot le plus probable, un par un. Toute sa puissance vient de la qualité de cette prédiction — et toutes ses limites aussi.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- ===== SESSION 2 ===== -->
+      <details class="session-card">
+        <summary class="session-summary">
+          <div class="session-num">02</div>
+          <div class="session-meta">
+            <span class="session-eyebrow">Acculturation · 30 min · Tous publics</span>
+            <h3 class="session-title">Bien parler à une IA — les 5 règles d'un bon prompt</h3>
+            <p class="session-pitch">La compétence la plus rentable de la décennie : poser une question qui produit la réponse qu'on veut.</p>
+          </div>
+          <div class="session-toggle">Détail</div>
+        </summary>
+
+        <div class="session-detail">
+          <div class="session-meta-grid">
+            <div class="meta-cell"><div class="label">Format</div><div class="value">Démo comparative + duo</div></div>
+            <div class="meta-cell"><div class="label">Public</div><div class="value">Tout l'ART</div></div>
+            <div class="meta-cell"><div class="label">Pré-requis</div><div class="value">Session 1</div></div>
+            <div class="meta-cell"><div class="label">Matériel</div><div class="value">Laptop avec Claude/ChatGPT</div></div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Slide par slide</div>
+            <div class="slides-list">
+              <div class="slide"><div class="slide-num">SLIDE 1</div><div class="slide-content"><h5>Avant / Après</h5><p>Hook : deux mails générés par IA, l'un nul (« Écris-moi un mail »), l'autre excellent (prompt structuré). Même outil, même tâche.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 2</div><div class="slide-content"><h5>La règle d'or</h5><p>« Prompt vague = sortie vague. » Et inversement. Le LLM ne lit pas dans vos pensées.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 3</div><div class="slide-content"><h5>Les 5 ingrédients d'un bon prompt</h5><ul><li>Rôle (« Tu es un PO expérimenté… »)</li><li>Contexte (« …dans un train SAFe de 60 personnes… »)</li><li>Objectif (« …rédige une US pour… »)</li><li>Contraintes (« …max 3 critères d'acceptation, en français… »)</li><li>Format de sortie (« …au format Gherkin. »)</li></ul></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 4</div><div class="slide-content"><h5>Démo : 3 versions du même prompt</h5><p>V1 : « Fais un mail. » → V2 : « Fais un mail à un PO. » → V3 : prompt complet avec les 5 ingrédients. Comparaison live.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 5</div><div class="slide-content"><h5>Pattern réutilisable</h5><p>Un template à imprimer/épingler : « Tu es [rôle]. Voici le contexte : [X]. Ton objectif : [Y]. Contraintes : [Z]. Format de sortie : [W]. »</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 6</div><div class="slide-content"><h5>Erreurs classiques</h5><ul><li>Trop court : pas de contexte</li><li>Trop long : noyé dans le bruit</li><li>Plusieurs questions à la fois</li><li>Pas de format demandé : sortie inutilisable</li></ul></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 7</div><div class="slide-content"><h5>Atelier 5 min — en duo</h5><p>Chacun reprend un mail/CR/note de la veille et le re-prompt avec les 5 ingrédients. Restitution éclair.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 8</div><div class="slide-content"><h5>Take-away</h5><p>Le template + un lien vers le « promptbook » de l'IAcademy.</p></div></div>
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Prompt à essayer</div>
+            <div class="prompt-box">Tu es <span class="var">[rôle]</span> avec 10 ans d'expérience.
+Contexte : <span class="var">[1-3 phrases qui plantent le décor]</span>.
+Objectif : <span class="var">[ce que tu veux obtenir]</span>.
+Contraintes : <span class="var">[ton, longueur, langue, niveau de détail]</span>.
+Format de sortie : <span class="var">[bullet points / mail / tableau / JSON…]</span>.</div>
+          </div>
+
+          <div class="takeaway"><div class="detail-label label">Take-away</div><p>Si vous deviez expliquer la tâche à un nouveau stagiaire qui ne connaît rien à votre contexte, ce serait long. Pour l'IA, c'est exactement pareil.</p></div>
+        </div>
+      </details>
+
+      <!-- ===== SESSION 3 ===== -->
+      <details class="session-card">
+        <summary class="session-summary">
+          <div class="session-num">03</div>
+          <div class="session-meta">
+            <span class="session-eyebrow">Acculturation · 30 min · Tous publics</span>
+            <h3 class="session-title">Ce que l'IA ne sait pas (encore) faire</h3>
+            <p class="session-pitch">Hallucinations, biais, calculs, confidentialité. Le mode d'emploi des limites — pour ne pas se faire piéger.</p>
+          </div>
+          <div class="session-toggle">Détail</div>
+        </summary>
+
+        <div class="session-detail">
+          <div class="session-meta-grid">
+            <div class="meta-cell"><div class="label">Format</div><div class="value">Quiz interactif + cas réels</div></div>
+            <div class="meta-cell"><div class="label">Public</div><div class="value">Tout l'ART</div></div>
+            <div class="meta-cell"><div class="label">Pré-requis</div><div class="value">Sessions 1 & 2</div></div>
+            <div class="meta-cell"><div class="label">Outil quiz</div><div class="value">Kahoot / Mentimeter</div></div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Slide par slide</div>
+            <div class="slides-list">
+              <div class="slide"><div class="slide-num">SLIDE 1</div><div class="slide-content"><h5>Hook : un cas réel d'hallucination</h5><p>Capture d'écran d'un avocat américain qui a cité 6 jurisprudences inventées par ChatGPT en 2023. Sanction du juge à l'appui.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 2</div><div class="slide-content"><h5>Pourquoi ça hallucine</h5><p>Rappel session 1 : c'est une machine à probabilités. Si elle ne « connaît » pas, elle invente une réponse plausible plutôt que de dire « je ne sais pas ».</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 3</div><div class="slide-content"><h5>Limites de connaissance (knowledge cutoff)</h5><p>L'IA ne connaît rien après sa date d'entraînement. Démo : « Quel est le dernier PI de GESCOM PDV ? » — Réponse à côté de la plaque.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 4</div><div class="slide-content"><h5>Calculs et raisonnement</h5><p>Les LLMs sont mauvais en arithmétique pure. Démo : multiplication à 6 chiffres. Solutions : Code Interpreter, outils intégrés.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 5</div><div class="slide-content"><h5>Biais</h5><p>Données d'entraînement = corpus du web. Donc biais culturels, de genre, géographiques. Exemples concrets, sans jugement.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 6</div><div class="slide-content"><h5>Confidentialité — le cadre Mousquetaires</h5><ul><li>Ce qui est OK : info publique, brainstorm générique</li><li>Ce qui ne l'est PAS : data PDV, data adhérent, data RH, code propriétaire sensible</li><li>Outils validés vs outils interdits (à co-construire avec STIME)</li></ul></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 7</div><div class="slide-content"><h5>Quiz vrai / faux / ça dépend</h5><p>10 affirmations en live, vote en salle. Exemples : « Je peux donner mon code Mercalys à ChatGPT pour le déboguer ? »</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 8</div><div class="slide-content"><h5>Take-away</h5><p>La règle de bon sens : « Vérifie tout ce qui est vérifiable. Ne donne jamais ce que tu ne mettrais pas dans un mail externe. »</p></div></div>
+            </div>
+          </div>
+
+          <div class="takeaway"><div class="detail-label label">Take-away</div><p>L'IA n'est pas un oracle. C'est un stagiaire ultra-rapide, ultra-prolifique, parfois ultra-confiant — et qu'il faut toujours relire.</p></div>
+        </div>
+      </details>
+
+    </div>
+
+    <!-- ============ VOLET 2 ============ -->
+    <div class="volet-header">
+      <span class="volet-tag">Volet 2</span>
+      <span class="volet-title">Outils &amp; pratique quotidienne</span>
+    </div>
+
+    <div class="sessions-grid">
+
+      <!-- ===== SESSION 4 ===== -->
+      <details class="session-card">
+        <summary class="session-summary">
+          <div class="session-num">04</div>
+          <div class="session-meta">
+            <span class="session-eyebrow">Outils · 30 min · Tous publics</span>
+            <h3 class="session-title">Tour d'horizon des outils 2026</h3>
+            <p class="session-pitch">Claude, ChatGPT, Copilot, Gemini, Mistral, Perplexity. Lequel pour quoi, lequel chez nous, comment y accéder.</p>
+          </div>
+          <div class="session-toggle">Détail</div>
+        </summary>
+
+        <div class="session-detail">
+          <div class="session-meta-grid">
+            <div class="meta-cell"><div class="label">Format</div><div class="value">Tableau comparatif + démo</div></div>
+            <div class="meta-cell"><div class="label">Public</div><div class="value">Tout l'ART</div></div>
+            <div class="meta-cell"><div class="label">Pré-requis</div><div class="value">Volet 1</div></div>
+            <div class="meta-cell"><div class="label">Préparation</div><div class="value">Liste outils validés STIME</div></div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Slide par slide</div>
+            <div class="slides-list">
+              <div class="slide"><div class="slide-num">SLIDE 1</div><div class="slide-content"><h5>Le paysage 2026</h5><p>Carte mentale : les généralistes (Claude, ChatGPT, Gemini), les intégrés (Copilot M365), les spécialistes (Perplexity pour la recherche, Mistral pour la souveraineté).</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 2</div><div class="slide-content"><h5>Tableau comparatif</h5><ul><li>Force : où chaque outil excelle</li><li>Limite : où il pèche</li><li>Coût : gratuit vs payant</li><li>Confidentialité : zone d'hébergement, politique data</li></ul></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 3</div><div class="slide-content"><h5>Lequel pour quoi ?</h5><ul><li>Rédaction longue/raisonnement → Claude</li><li>Tout-terrain rapide → ChatGPT</li><li>Intégré à Word/Outlook/Teams → Copilot</li><li>Recherche web sourcée → Perplexity</li><li>Souveraineté EU → Mistral</li></ul></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 4</div><div class="slide-content"><h5>Ce qui est validé chez Mousquetaires</h5><p>Liste à compléter avec STIME. Préciser : version Entreprise vs version perso, périmètre data autorisé, comment obtenir l'accès.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 5</div><div class="slide-content"><h5>Démo : même prompt, 3 outils</h5><p>« Résume ce CR de PI Planning en 5 bullets actionnables. » Claude / ChatGPT / Copilot. On compare style, longueur, qualité.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 6</div><div class="slide-content"><h5>Comment se lancer cette semaine</h5><ul><li>Activer son compte sur l'outil validé</li><li>Bookmarker la page promptbook</li><li>Rejoindre le canal Teams IAcademy</li></ul></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 7</div><div class="slide-content"><h5>Take-away</h5><p>Pas d'outil ultime. Une bonne pratique : maîtriser 2 outils en profondeur, plutôt que 6 en surface.</p></div></div>
+            </div>
+          </div>
+
+          <div class="takeaway"><div class="detail-label label">Take-away</div><p>L'outil compte moins que l'usage. Un débutant sur Claude bat un expert sur ChatGPT s'il pose mieux ses questions.</p></div>
+        </div>
+      </details>
+
+      <!-- ===== SESSION 5 ===== -->
+      <details class="session-card">
+        <summary class="session-summary">
+          <div class="session-num">05</div>
+          <div class="session-meta">
+            <span class="session-eyebrow">Productivité · 30 min · Tous publics</span>
+            <h3 class="session-title">Productivité bureautique au quotidien</h3>
+            <p class="session-pitch">Synthèse de réunion, rédaction de mails, traduction, structuration de notes. Les 4 cas d'usage qui font gagner 30 min par jour.</p>
+          </div>
+          <div class="session-toggle">Détail</div>
+        </summary>
+
+        <div class="session-detail">
+          <div class="session-meta-grid">
+            <div class="meta-cell"><div class="label">Format</div><div class="value">Atelier hands-on</div></div>
+            <div class="meta-cell"><div class="label">Public</div><div class="value">Tout l'ART (max 10 / session)</div></div>
+            <div class="meta-cell"><div class="label">Pré-requis</div><div class="value">Volet 1 + outil installé</div></div>
+            <div class="meta-cell"><div class="label">À apporter</div><div class="value">1 vrai cas perso</div></div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Slide par slide</div>
+            <div class="slides-list">
+              <div class="slide"><div class="slide-num">SLIDE 1</div><div class="slide-content"><h5>Hook : avant / après mail</h5><p>Mail brut de 12 lignes mal structuré → mail final de 4 lignes percutantes. Temps : 30 secondes.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 2</div><div class="slide-content"><h5>Cas 1 — Synthèse de réunion</h5><p>Coller les notes brutes (ou la transcription Teams) → demander un compte-rendu structuré : décisions / actions / parking lot. Démo live.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 3</div><div class="slide-content"><h5>Cas 2 — Rédiger un mail délicat</h5><p>« Je dois dire non à un adhérent qui demande X. Aide-moi à formuler avec tact. » Le LLM propose 3 versions.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 4</div><div class="slide-content"><h5>Cas 3 — Traduction métier</h5><p>FR → EN/PL/PT pour les antennes. Avec consigne : « Garde le ton formel. Préserve les termes métiers Mercalys. »</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 5</div><div class="slide-content"><h5>Cas 4 — Structurer des notes en vrac</h5><p>Démo : un brain-dump de 200 mots → plan d'action en 5 étapes priorisées. En 10 secondes.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 6</div><div class="slide-content"><h5>Atelier 10 min — chacun sur son cas</h5><p>Tout le monde sort un mail/CR/note réel et applique. Le formateur circule. Restitution rapide en fin.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 7</div><div class="slide-content"><h5>Take-away + promptbook</h5><p>4 prompts prêts à copier dans un sticky-note ou un raccourci texte.</p></div></div>
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Prompts à essayer</div>
+            <div class="prompt-box">Voici les notes brutes d'une réunion : <span class="var">[colle le contenu]</span>.
+Produis un compte-rendu en 3 sections :
+1. DÉCISIONS prises
+2. ACTIONS à mener (avec porteur si mentionné)
+3. POINTS OUVERTS à reprendre
+
+Style : neutre, factuel, en français.</div>
+            <div class="prompt-box">Je dois envoyer un mail à <span class="var">[destinataire]</span> pour <span class="var">[objectif]</span>.
+Contexte : <span class="var">[2 phrases]</span>.
+Ton : <span class="var">[ferme mais respectueux / chaleureux / formel]</span>.
+Donne-moi 2 versions : une courte (4 lignes), une plus argumentée.</div>
+          </div>
+
+          <div class="takeaway"><div class="detail-label label">Take-away</div><p>Le temps gagné n'est pas dans l'écriture. Il est dans le fait de ne plus jamais partir d'une page blanche.</p></div>
+        </div>
+      </details>
+
+      <!-- ===== SESSION 6 ===== -->
+      <details class="session-card">
+        <summary class="session-summary">
+          <div class="session-num">06</div>
+          <div class="session-meta">
+            <span class="session-eyebrow">Recherche · 30 min · Tous publics</span>
+            <h3 class="session-title">Recherche &amp; veille avec l'IA</h3>
+            <p class="session-pitch">Perplexity, NotebookLM, Deep Research. Comment digérer 100 pages en 5 minutes — proprement.</p>
+          </div>
+          <div class="session-toggle">Détail</div>
+        </summary>
+
+        <div class="session-detail">
+          <div class="session-meta-grid">
+            <div class="meta-cell"><div class="label">Format</div><div class="value">Démo live + atelier</div></div>
+            <div class="meta-cell"><div class="label">Public</div><div class="value">Tout l'ART</div></div>
+            <div class="meta-cell"><div class="label">Pré-requis</div><div class="value">Volet 1</div></div>
+            <div class="meta-cell"><div class="label">Outils démo</div><div class="value">Perplexity, NotebookLM</div></div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Slide par slide</div>
+            <div class="slides-list">
+              <div class="slide"><div class="slide-num">SLIDE 1</div><div class="slide-content"><h5>Search Google vs IA conversationnelle</h5><p>Google = liens. IA = synthèse + sources. Quand l'un, quand l'autre.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 2</div><div class="slide-content"><h5>Perplexity — recherche web sourcée</h5><p>Démo : « Quels sont les principaux acteurs du retail tech en France en 2026 ? » — réponse synthétique + 8 sources cliquables.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 3</div><div class="slide-content"><h5>NotebookLM — votre bibliothèque privée</h5><p>Démo : on charge 5 PDFs de docs Mercalys (anonymisés). Question : « Quels sont les écarts entre la v8.16 et la v8.17 ? » Réponse + citations exactes.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 4</div><div class="slide-content"><h5>Deep Research — 30 min de boulot, 30 secondes de prompt</h5><p>Démo : « Compare les solutions de monitoring Couchbase pour des bases distribuées sur 3000+ sites. » Output : rapport de 15 pages sourcé.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 5</div><div class="slide-content"><h5>Cas pro Mousquetaires</h5><ul><li>Veille concurrentielle adhérents/sites</li><li>Préparer un comité avec un dossier de fond</li><li>Digérer la doc fournisseur (Zebra, Couchbase, Datalogic)</li></ul></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 6</div><div class="slide-content"><h5>Garde-fous</h5><p>Toujours vérifier les sources avant de citer. NotebookLM ne sort jamais du corpus que tu lui donnes : c'est sa force.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 7</div><div class="slide-content"><h5>Take-away</h5><p>NotebookLM est probablement l'outil le plus sous-estimé pour les RTE/PO/architectes. À tester cette semaine.</p></div></div>
+            </div>
+          </div>
+
+          <div class="takeaway"><div class="detail-label label">Take-away</div><p>Le temps de digérer 50 pages devient inférieur au temps de les ouvrir. La compétence à développer : poser la bonne question.</p></div>
+        </div>
+      </details>
+
+    </div>
+
+    <!-- ============ VOLET 3 ============ -->
+    <div class="volet-header">
+      <span class="volet-tag">Volet 3</span>
+      <span class="volet-title">Spécialisations métier</span>
+    </div>
+
+    <div class="sessions-grid">
+
+      <!-- ===== SESSION 7 ===== -->
+      <details class="session-card">
+        <summary class="session-summary">
+          <div class="session-num">07</div>
+          <div class="session-meta">
+            <span class="session-eyebrow">Spécialisation · 30 min · Devs</span>
+            <h3 class="session-title">IA pour les développeurs</h3>
+            <p class="session-pitch">Copilot, Claude Code, Cursor. Génération de tests, refactoring, doc. Pair programming live avec un dev volontaire.</p>
+          </div>
+          <div class="session-toggle">Détail</div>
+        </summary>
+
+        <div class="session-detail">
+          <div class="session-meta-grid">
+            <div class="meta-cell"><div class="label">Format</div><div class="value">Pair programming live</div></div>
+            <div class="meta-cell"><div class="label">Public</div><div class="value">Devs, archi, QA techniques</div></div>
+            <div class="meta-cell"><div class="label">Pré-requis</div><div class="value">Volets 1 & 2</div></div>
+            <div class="meta-cell"><div class="label">Setup</div><div class="value">Repo de démo prêt</div></div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Slide par slide</div>
+            <div class="slides-list">
+              <div class="slide"><div class="slide-num">SLIDE 1</div><div class="slide-content"><h5>Le paysage des outils dev IA</h5><p>GitHub Copilot (intégré IDE), Cursor (IDE complet), Claude Code (terminal/agent), Windsurf. Lequel pour quel usage.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 2</div><div class="slide-content"><h5>Cas 1 — Génération de tests unitaires</h5><p>Démo : on prend une fonction métier Mercalys (anonymisée) → l'IA génère une suite de tests + cas limites. Revue critique.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 3</div><div class="slide-content"><h5>Cas 2 — Refactoring</h5><p>Démo : un bloc de 80 lignes legacy ASPX/.NET → suggestion de découpage en services. Discussion sur le chemin Mercalys NG.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 4</div><div class="slide-content"><h5>Cas 3 — Doc technique</h5><p>Démo : pointer une classe → générer la doc Confluence en français. Pour Mercalys NG, c'est du temps gagné en série.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 5</div><div class="slide-content"><h5>Cas 4 — Pair programming live</h5><p>Un dev volontaire vient avec un vrai bout de code à améliorer. 10 min en live, on commente ce que l'IA propose, ce qu'on garde, ce qu'on jette.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 6</div><div class="slide-content"><h5>Pièges à éviter</h5><ul><li>Faire confiance aveuglément (toujours review)</li><li>Données sensibles dans le prompt</li><li>Désapprendre les fondamentaux</li><li>Code qui « marche » mais qui n'a pas de sens</li></ul></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 7</div><div class="slide-content"><h5>Take-away</h5><p>L'IA ne remplace pas un dev sénior. Elle multiplie son impact par 2-3. Et elle aide énormément les juniors à monter en compétence — si encadrés.</p></div></div>
+            </div>
+          </div>
+
+          <div class="takeaway"><div class="detail-label label">Take-away</div><p>Les meilleurs devs en 2026 ne seront pas ceux qui écrivent le plus de code. Ce seront ceux qui valident le mieux celui que l'IA propose.</p></div>
+        </div>
+      </details>
+
+      <!-- ===== SESSION 8 ===== -->
+      <details class="session-card">
+        <summary class="session-summary">
+          <div class="session-num">08</div>
+          <div class="session-meta">
+            <span class="session-eyebrow">Spécialisation · 30 min · POs/PMs</span>
+            <h3 class="session-title">IA pour les POs &amp; PMs</h3>
+            <p class="session-pitch">User stories, critères d'acceptation, découpage de feature, synthèse de feedbacks. Atelier sur un vrai backlog.</p>
+          </div>
+          <div class="session-toggle">Détail</div>
+        </summary>
+
+        <div class="session-detail">
+          <div class="session-meta-grid">
+            <div class="meta-cell"><div class="label">Format</div><div class="value">Atelier sur backlog réel</div></div>
+            <div class="meta-cell"><div class="label">Public</div><div class="value">POs, PMs, Lead PM</div></div>
+            <div class="meta-cell"><div class="label">Pré-requis</div><div class="value">Volets 1 & 2</div></div>
+            <div class="meta-cell"><div class="label">Préparation</div><div class="value">3-4 US à reprendre</div></div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Slide par slide</div>
+            <div class="slides-list">
+              <div class="slide"><div class="slide-num">SLIDE 1</div><div class="slide-content"><h5>Pourquoi c'est un game-changer pour le PO</h5><p>3 zones de douleur : rédaction, découpage, restitution. L'IA aide sur les 3 si bien guidée.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 2</div><div class="slide-content"><h5>Cas 1 — Rédiger une US à partir d'un besoin brut</h5><p>Démo : « L'adhérent veut pouvoir clôturer sa caisse plus vite » → US au format INVEST + 4 critères Gherkin.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 3</div><div class="slide-content"><h5>Cas 2 — Découper une feature trop grosse</h5><p>Démo : une feature « Refonte module commande » → 8 propositions de découpage en US livrables en sprint.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 4</div><div class="slide-content"><h5>Cas 3 — Générer des cas de test</h5><p>Démo : à partir d'une US, l'IA propose 6 scénarios de test (heureux, dégradé, limites). Discussion avec QA.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 5</div><div class="slide-content"><h5>Cas 4 — Synthétiser 30 verbatims clients</h5><p>Démo : coller 30 retours adhérents → 5 thèmes prioritaires + 3 verbatims représentatifs par thème.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 6</div><div class="slide-content"><h5>Atelier — votre US, retravaillée live</h5><p>Chaque PO sort une US de son backlog et la fait passer dans le moulinet. Restitution croisée.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 7</div><div class="slide-content"><h5>Take-away + promptbook PO</h5><p>5 prompts dédiés POs (US, découpage, tests, synthèse, demo script) à intégrer dans Jira ou Confluence.</p></div></div>
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Prompt à essayer</div>
+            <div class="prompt-box">Tu es un PO sénior dans un ART SAFe.
+Voici un besoin exprimé par un adhérent : <span class="var">[besoin brut]</span>.
+Produis :
+1. Une user story au format « En tant que / Je veux / Afin de »
+2. 3 à 5 critères d'acceptation au format Gherkin (Given / When / Then)
+3. 2 questions à clarifier avec le métier avant le sprint
+Réponds en français.</div>
+          </div>
+
+          <div class="takeaway"><div class="detail-label label">Take-away</div><p>L'IA ne remplace pas la conversation avec l'adhérent. Mais elle structure ce qu'on en a retenu, en deux ordres de grandeur plus vite.</p></div>
+        </div>
+      </details>
+
+      <!-- ===== SESSION 9 ===== -->
+      <details class="session-card">
+        <summary class="session-summary">
+          <div class="session-num">09</div>
+          <div class="session-meta">
+            <span class="session-eyebrow">Spécialisation · 30 min · Managers/Coachs</span>
+            <h3 class="session-title">IA pour managers &amp; coachs Agile</h3>
+            <p class="session-pitch">Préparer un 1:1, rédiger un feedback, structurer un atelier, animer une rétro. Une boîte à outils prête à l'emploi.</p>
+          </div>
+          <div class="session-toggle">Détail</div>
+        </summary>
+
+        <div class="session-detail">
+          <div class="session-meta-grid">
+            <div class="meta-cell"><div class="label">Format</div><div class="value">Démo + boîte à outils</div></div>
+            <div class="meta-cell"><div class="label">Public</div><div class="value">SMs, RTE, managers, coachs</div></div>
+            <div class="meta-cell"><div class="label">Pré-requis</div><div class="value">Volets 1 & 2</div></div>
+            <div class="meta-cell"><div class="label">Livrable</div><div class="value">Promptbook coach Agile</div></div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Slide par slide</div>
+            <div class="slides-list">
+              <div class="slide"><div class="slide-num">SLIDE 1</div><div class="slide-content"><h5>Le manager / coach face à l'IA</h5><p>Risque : déshumaniser. Opportunité : libérer du temps pour l'humain en automatisant la prépa.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 2</div><div class="slide-content"><h5>Cas 1 — Préparer un 1:1</h5><p>Démo : à partir des notes des 3 derniers 1:1, l'IA propose une trame avec les sujets ouverts, les engagements pris, les signaux faibles.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 3</div><div class="slide-content"><h5>Cas 2 — Rédiger un feedback constructif</h5><p>Démo : « Je dois donner un feedback à X sur sa prise de parole en plénière. Faits : ... » → trois versions, du plus doux au plus direct.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 4</div><div class="slide-content"><h5>Cas 3 — Structurer un atelier de 90 min</h5><p>Démo : « Anime-moi un atelier d'alignement OKR pour 12 personnes en 90 min. Donne-moi le déroulé minute par minute. »</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 5</div><div class="slide-content"><h5>Cas 4 — Animer une rétro</h5><p>Démo : « Propose-moi 3 formats de rétro originaux pour clore un PI compliqué, avec les questions et la mécanique. »</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 6</div><div class="slide-content"><h5>Boîte à outils prompts</h5><p>Préparer un comité, débriefer une réunion difficile, écrire une com' de change, formuler un irritant en demande constructive.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 7</div><div class="slide-content"><h5>Take-away</h5><p>Ce que l'IA fait bien : structurer, lister, formuler. Ce qu'elle ne fait pas : ressentir, décider, regarder dans les yeux.</p></div></div>
+            </div>
+          </div>
+
+          <div class="takeaway"><div class="detail-label label">Take-away</div><p>Utilisez l'IA pour préparer 2× plus vite vos interactions humaines. Pas pour les remplacer.</p></div>
+        </div>
+      </details>
+
+      <!-- ===== SESSION 10 ===== -->
+      <details class="session-card">
+        <summary class="session-summary">
+          <div class="session-num">10</div>
+          <div class="session-meta">
+            <span class="session-eyebrow">Spécialisation · 30 min · Tous publics</span>
+            <h3 class="session-title">Construire un outil sans coder</h3>
+            <p class="session-pitch">Lovable, Bolt, v0. D'une idée à une appli déployée en 20 minutes, en live. Effet « wow » garanti.</p>
+          </div>
+          <div class="session-toggle">Détail</div>
+        </summary>
+
+        <div class="session-detail">
+          <div class="session-meta-grid">
+            <div class="meta-cell"><div class="label">Format</div><div class="value">Démo live spectaculaire</div></div>
+            <div class="meta-cell"><div class="label">Public</div><div class="value">Tout l'ART</div></div>
+            <div class="meta-cell"><div class="label">Pré-requis</div><div class="value">Volets 1 & 2</div></div>
+            <div class="meta-cell"><div class="label">Préparation</div><div class="value">Compte Lovable</div></div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Slide par slide</div>
+            <div class="slides-list">
+              <div class="slide"><div class="slide-num">SLIDE 1</div><div class="slide-content"><h5>Le no-code IA en 2026</h5><p>De « il faut un dev pour tout » à « je peux prototyper un outil métier seul, en 1 soirée ». Ce que ça change pour un train Agile.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 2</div><div class="slide-content"><h5>Le paysage</h5><p>Lovable (full app), v0 (UI components), Bolt (alternative full app). Comparatif rapide.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 3</div><div class="slide-content"><h5>Démo 1 — partir d'une idée</h5><p>« Je veux un outil pour suivre la santé de mes 7 équipes : 5 indicateurs, code couleur, export PDF. » 3 minutes de prompt.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 4</div><div class="slide-content"><h5>Démo 2 — itérer en direct</h5><p>« Ajoute un dashboard agrégé. » « Mets le branding Mousquetaires. » « Ajoute un export Confluence. » L'app évolue en live.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 5</div><div class="slide-content"><h5>Démo 3 — déployer en 1 clic</h5><p>L'URL publique tombe. On la partage en salle. Les gens ouvrent l'app sur leur téléphone. Effet collectif garanti.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 6</div><div class="slide-content"><h5>Limites et cadres</h5><ul><li>Prototypes, pas systèmes critiques</li><li>Données : jamais de prod, jamais d'adhérent</li><li>Maintenance long terme = encore à éprouver</li><li>Cadre IT à clarifier avec STIME</li></ul></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 7</div><div class="slide-content"><h5>Comment se lancer</h5><p>Choisir une mini-douleur perso (un suivi, un compteur, un mini-formulaire). Y consacrer 1h. Partager le résultat sur le canal IAcademy.</p></div></div>
+              <div class="slide"><div class="slide-num">SLIDE 8</div><div class="slide-content"><h5>Take-away + teaser saison 2</h5><p>Annonce des thèmes saison 2 : agents IA, MCP, IA & data, RAG sur Confluence Mousquetaires…</p></div></div>
+            </div>
+          </div>
+
+          <div class="takeaway"><div class="detail-label label">Take-away</div><p>La barrière à la création d'outils internes n'est plus technique. Elle est dans l'identification des bons cas d'usage. C'est notre mission.</p></div>
+        </div>
+      </details>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FORMAT TYPE                                                  -->
+<!-- ============================================================ -->
+<section id="format">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">— 03 / Format type</span>
+      <h2 class="section-title">Le canevas <em>30 minutes</em></h2>
+      <p class="section-lead">
+        Une mécanique réutilisable pour toutes les sessions. Si on dévie, c'est un choix conscient — pas un accident.
+      </p>
+    </div>
+
+    <table class="format-table">
+      <thead>
+        <tr><th style="width:110px;">Temps</th><th style="width:160px;">Bloc</th><th>Contenu</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0–3 min</td><td>Hook</td><td>Une démo immédiate qui surprend. Sans intro, sans présentation. On entre directement dans le « comment c'est possible ? »</td></tr>
+        <tr><td>3–8 min</td><td>Cadrage</td><td>Le problème métier que ça résout. Pourquoi cette session, pourquoi maintenant, pourquoi vous.</td></tr>
+        <tr><td>8–22 min</td><td>Cœur</td><td>Démo + 3 patterns concrets + 1 piège classique. C'est là que les 2/3 du temps se passent.</td></tr>
+        <tr><td>22–27 min</td><td>Pratique / Q&amp;R</td><td>Mini-exercice (atelier laptop ouvert ou réflexion en duo) ou questions guidées. Pas de monologue formateur.</td></tr>
+        <tr><td>27–30 min</td><td>Take-away</td><td>1 slide récap + 1 prompt à essayer dans la semaine + lien vers le promptbook.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- INFRA                                                        -->
+<!-- ============================================================ -->
+<section id="infra" class="alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">— 04 / Infrastructure</span>
+      <h2 class="section-title">Les <em>4 assets</em> à bâtir en parallèle</h2>
+      <p class="section-lead">
+        Au-delà des sessions elles-mêmes, l'IAcademy se vit entre les sessions. Sans ces 4 assets, le programme s'éteint au bout de 3 sessions.
+      </p>
+    </div>
+
+    <div class="infra-grid">
+      <div class="infra-item">
+        <h4>Page Confluence IAcademy</h4>
+        <p>Cette page. Le catalogue, les replays, le promptbook, les FAQ. C'est l'asset de capitalisation. Sans Confluence, pas de mémoire collective.</p>
+      </div>
+      <div class="infra-item">
+        <h4>Canal Teams ou Slack dédié</h4>
+        <p>Pour les questions entre sessions, les découvertes, les fails à partager. C'est là que la communauté se crée — pas pendant les sessions.</p>
+      </div>
+      <div class="infra-item">
+        <h4>Promptbook partagé</h4>
+        <p>Une bibliothèque de prompts validés, classés par cas d'usage et par métier. À enrichir après chaque session. Hébergé sur Confluence.</p>
+      </div>
+      <div class="infra-item">
+        <h4>La capsule hebdo (5 min)</h4>
+        <p>Entre deux sessions, un mini-format : « Le tip de la semaine ». Vidéo ou post Confluence. Maintient l'engagement en continu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CADENCE                                                      -->
+<!-- ============================================================ -->
+<section id="cadence">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">— 05 / Cadence</span>
+      <h2 class="section-title">Le rythme <em>réaliste</em></h2>
+      <p class="section-lead">
+        Une cadence trop ambitieuse = abandon en 6 semaines. Trop molle = on perd l'élan. Voici ce qui marche dans nos contextes.
+      </p>
+    </div>
+
+    <table class="format-table">
+      <tbody>
+        <tr><td>Cadence</td><td>1 toutes les 2 semaines</td><td>Créneau fixe (ex. mardi 12h30-13h, format lunch &amp; learn). La récurrence est ce qui fait que les agendas se bloquent.</td></tr>
+        <tr><td>Replay</td><td>Sous 48h</td><td>Vidéo + slides sur Confluence. Pour ceux qui n'ont pas pu venir et pour la mémoire long-terme.</td></tr>
+        <tr><td>Modes</td><td>Hybride</td><td>Présentiel + visio en parallèle. Pour toucher les antennes (BE / PT / PL si concernés).</td></tr>
+        <tr><td>Effectifs</td><td>Variable</td><td>Démos : illimité. Ateliers laptop ouvert : 8-10 max sinon ingérable.</td></tr>
+        <tr><td>Saison</td><td>~ 4 mois</td><td>10 sessions sur 18-20 semaines. Bilan à mi-saison + bilan de fin avant lancement saison 2.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- LANCEMENT                                                    -->
+<!-- ============================================================ -->
+<section id="lancement" class="alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-number">— 06 / Roadmap de lancement</span>
+      <h2 class="section-title">Les <em>4 prochaines étapes</em></h2>
+      <p class="section-lead">
+        Ce qu'il faut faire dans les 4 prochaines semaines pour que la première session ait lieu sans accroc.
+      </p>
+    </div>
+
+    <div class="roadmap">
+      <div class="step">
+        <span class="when">Cette semaine</span>
+        <h4>Cadrage juridique</h4>
+        <p>Valider avec STIME la liste des outils autorisés et le périmètre data. Sans ça, rien ne part.</p>
+      </div>
+      <div class="step">
+        <span class="when">S+1</span>
+        <h4>Mini-COPIL</h4>
+        <p>3-4 personnes (vous + 1 dev curieux + 1 PO curieux + 1 sponsor). Challenger ce catalogue, prioriser, arbitrer.</p>
+      </div>
+      <div class="step">
+        <span class="when">S+3</span>
+        <h4>Session pilote</h4>
+        <p>Faire la session 1 devant un public bienveillant (votre train) avant le lancement officiel. Mesurer, ajuster.</p>
+      </div>
+      <div class="step">
+        <span class="when">S+4</span>
+        <h4>Lancement officiel</h4>
+        <p>Comm' interne, teaser vidéo (lui-même fait avec une IA, pour la cohérence), inscriptions ouvertes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FOOTER                                                       -->
+<!-- ============================================================ -->
+<footer>
+  <div class="container">
+    <div class="signature">IAcademy · Train GESCOM PDV</div>
+    <p>Saison 1 · Document de cadrage · Confluence-ready</p>
+  </div>
+</footer>
+
+</body>
+</html>
